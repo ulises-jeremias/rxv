@@ -81,6 +81,27 @@ fn test_dematerialize_restores_error_and_stops() {
 	assert terminal.err.msg() == 'materialized failure'
 }
 
+fn test_dematerialize_rejects_error_notification_without_error() {
+	mut source := from_slice[Notification[int]]([
+		notification_error[int](none),
+	])
+	mut result := source.dematerialize()
+	ch := result.observe()
+	mut terminal := Item[int]{
+		has_value: false
+		err:       none
+	}
+	for {
+		s := ch.try_pop(mut terminal)
+		if s == .success || s == .closed {
+			break
+		}
+		time.sleep(poll_sleep)
+	}
+	assert terminal.is_error()
+	assert terminal.err.msg() == 'dematerialize: error notification has no error'
+}
+
 fn test_materialize_then_dematerialize_round_trip() {
 	mut source := just[string]('a', 'b', 'c')
 	mut materialized := source.materialize()

@@ -101,7 +101,7 @@ fn obs_dematerialize_run[T](src chan Item[Notification[T]], next chan Item[T]) {
 					next <- of[T](notification.value)
 				}
 				.error {
-					if isnil(notification.err) {
+					if notification.err is none {
 						next <- from_error[T](error('dematerialize: error notification has no error'))
 					} else {
 						next <- from_error[T](notification.err)
