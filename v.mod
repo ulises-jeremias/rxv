@@ -5,5 +5,4 @@ Module {
 	license: 'MIT'
 	repo_url: 'https://github.com/ulises-jeremias/rxv'
 	dependencies: []
-	subdirs: ['src']
 }

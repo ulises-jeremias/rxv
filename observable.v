@@ -50,9 +50,10 @@ fn obs_time_interval_run[T](src chan Item[T], next chan Item[TimeInterval[T]]) {
 				break
 			}
 			now := time.now().unix_nano() / 1000
-			interval := time.Duration(0)
-			if previous > 0 {
-				interval = time.Duration(now - previous) * time.microsecond
+			interval := if previous > 0 {
+				time.Duration(now - previous) * time.microsecond
+			} else {
+				time.Duration(0)
 			}
 			previous = now
 			next <- of[TimeInterval[T]](TimeInterval[T]{

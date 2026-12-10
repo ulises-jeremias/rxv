@@ -1,6 +1,14 @@
 name: Deploy Documentation
 
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -8,16 +16,18 @@ on:
 jobs:
   deploy-docs:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout RxV
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          persist-credentials: false
           path: rxv
 
       - name: Setup V
-        uses: vlang/setup-v@v1
+        uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62
         with:
-          check-latest: true
+          version: 60dc7622e6bc12996707172281b0e2dc8ee8445a
 
       - name: V doctor
         run: v doctor
@@ -29,7 +39,7 @@ jobs:
           popd
 
       - name: Deploy to gh-pages
-        uses: peaceiris/actions-gh-pages@v4
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./rxv/_docs/

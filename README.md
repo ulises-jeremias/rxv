@@ -2,9 +2,11 @@
 <h1>Reactive V (RxV)</h1>
 
 [vlang.io](https://vlang.io) |
+[API Reference](https://ulises-jeremias.github.io/rxv/) |
 [Docs](docs/README.md) |
 [Operators](docs/OPERATORS.md) |
 [Tutorials](docs/tutorials/) |
+[Roadmap](ROADMAP.md) |
 [Contributing](CONTRIBUTING.md)
 
 </div>
