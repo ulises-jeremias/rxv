@@ -1,13 +1,16 @@
 name: Continuous Integration
 
+permissions:
+  contents: read
+
 concurrency:
-   group: ci-${{ github.event.number }}
-   cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "31 1,12 * * *"
+    - cron: '31 1,12 * * *'
   push:
     branches:
       - main
@@ -30,15 +33,15 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout RxV
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          persist-credentials: false
           path: rxv
 
       - name: Setup V
-        uses: vlang/setup-v@v1
+        uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62
         with:
-          # Pin the compiler used by the local validation baseline.
-          version: 7f5b9a3
+          version: 60dc7622e6bc12996707172281b0e2dc8ee8445a
 
       - name: V doctor
         run: v doctor
@@ -56,18 +59,17 @@ jobs:
   fmt-check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-
     steps:
       - name: Checkout RxV
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          persist-credentials: false
           path: rxv
 
       - name: Setup V
-        uses: vlang/setup-v@v1
+        uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62
         with:
-          # Pin the compiler used by the local validation baseline.
-          version: 7f5b9a3
+          version: 60dc7622e6bc12996707172281b0e2dc8ee8445a
 
       - name: V doctor
         run: v doctor
@@ -86,28 +88,25 @@ jobs:
     timeout-minutes: 15
 
     strategy:
+      fail-fast: false
       matrix:
         os:
           - ubuntu-24.04
-          # ubuntu-22.04 dropped: upstream V's bundled tcc requires
-          # GLIBC_2.38 (22.04 ships 2.35), breaking every run. Re-add
-          # once upstream restores 22.04-compatible binaries.
+          - macos-15
         flags:
-          - ""
-          # TODO: Add --prod flag once the new release is ready
-          # - "--prod"
+          - ''
 
     steps:
       - name: Checkout RxV
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          persist-credentials: false
           path: rxv
 
       - name: Setup V
-        uses: vlang/setup-v@v1
+        uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62
         with:
-          # Pin the compiler used by the local validation baseline.
-          version: 7f5b9a3
+          version: 60dc7622e6bc12996707172281b0e2dc8ee8445a
 
       - name: V doctor
         run: v doctor
