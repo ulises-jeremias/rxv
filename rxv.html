@@ -676,6 +676,30 @@ exhaust system resources. Use <code>./bin/test</code> which runs them sequential
 
 </section>
 
+		<section id="notification_complete" class="doc-node">
+			<div class="title"><h2>fn notification_complete <a href="#notification_complete">#</a></h2><a class="link" rel="noreferrer" target="_blank" href="https://github.com/ulises-jeremias/rxv/blob/master/notification.v#L38"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></a></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">notification_complete</span><span class="token punctuation">[</span><span class="token type_name">T</span><span class="token punctuation">]</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token type_name">Notification</span><span class="token punctuation">[</span><span class="token type_name">T</span><span class="token punctuation">]</span></code></pre>
+<p>notification_complete creates a normal-completion notification.</p>
+
+</section>
+
+		<section id="notification_error" class="doc-node">
+			<div class="title"><h2>fn notification_error <a href="#notification_error">#</a></h2><a class="link" rel="noreferrer" target="_blank" href="https://github.com/ulises-jeremias/rxv/blob/master/notification.v#L30"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></a></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">notification_error</span><span class="token punctuation">[</span><span class="token type_name">T</span><span class="token punctuation">]</span><span class="token punctuation">(</span>err <span class="token type_name">IError</span><span class="token punctuation">)</span> <span class="token type_name">Notification</span><span class="token punctuation">[</span><span class="token type_name">T</span><span class="token punctuation">]</span></code></pre>
+<p>notification_error creates a notification containing a stream error.</p>
+
+</section>
+
+		<section id="notification_next" class="doc-node">
+			<div class="title"><h2>fn notification_next <a href="#notification_next">#</a></h2><a class="link" rel="noreferrer" target="_blank" href="https://github.com/ulises-jeremias/rxv/blob/master/notification.v#L21"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></a></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token function">notification_next</span><span class="token punctuation">[</span><span class="token type_name">T</span><span class="token punctuation">]</span><span class="token punctuation">(</span>value <span class="token type_name">T</span><span class="token punctuation">)</span> <span class="token type_name">Notification</span><span class="token punctuation">[</span><span class="token type_name">T</span><span class="token punctuation">]</span></code></pre>
+<p>notification_next creates a notification containing a stream value.</p>
+
+</section>
+
 		<section id="of" class="doc-node">
 			<div class="title"><h2>fn of <a href="#of">#</a></h2><a class="link" rel="noreferrer" target="_blank" href="https://github.com/ulises-jeremias/rxv/blob/master/item.v#L12"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></a></div>
 <pre class="signature">
@@ -836,6 +860,14 @@ exhaust system resources. Use <code>./bin/test</code> which runs them sequential
 
 </section>
 
+		<section id="NotificationKind.from" class="doc-node">
+			<div class="title"><h2>fn NotificationKind.from <a href="#NotificationKind.from">#</a></h2><a class="link" rel="noreferrer" target="_blank" href="https://github.com/ulises-jeremias/rxv/blob/master/notification.v#L6"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></a></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token type_name">NotificationKind</span><span class="token punctuation">.</span><span class="token function">from</span><span class="token punctuation">[</span><span class="token type_name">W</span><span class="token punctuation">]</span><span class="token punctuation">(</span>input <span class="token type_name">W</span><span class="token punctuation">)</span> <span class="token operator">!</span><span class="token type_name">NotificationKind</span></code></pre>
+<p>from returns the <code>NotificationKind</code> value of an integer or of a field name, or an error if there is none.</p>
+
+</section>
+
 		<section id="ObservationStrategy.from" class="doc-node">
 			<div class="title"><h2>fn ObservationStrategy.from <a href="#ObservationStrategy.from">#</a></h2><a class="link" rel="noreferrer" target="_blank" href="https://github.com/ulises-jeremias/rxv/blob/master/types.v#L36"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></a></div>
 <pre class="signature">
@@ -945,6 +977,22 @@ exhaust system resources. Use <code>./bin/test</code> which runs them sequential
 
 </section>
 
+		<section id="ObservableImpl[Notification[T]].dematerialize" class="doc-node">
+			<div class="title"><h2>fn (ObservableImpl[Notification[T]]) dematerialize <a href="#ObservableImpl[Notification[T]].dematerialize">#</a></h2><a class="link" rel="noreferrer" target="_blank" href="https://github.com/ulises-jeremias/rxv/blob/master/notification.v#L125"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></a></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> o <span class="token type_name">ObservableImpl</span><span class="token punctuation">[</span><span class="token type_name">Notification</span><span class="token punctuation">[</span><span class="token type_name">T</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token function">dematerialize</span><span class="token punctuation">(</span>opts <span class="token punctuation">...</span><span class="token type_name">RxOption</span><span class="token punctuation">)</span> <span class="token operator">&amp;</span><span class="token type_name">ObservableImpl</span><span class="token punctuation">[</span><span class="token type_name">T</span><span class="token punctuation">]</span></code></pre>
+<p>dematerialize converts Notification values back into values and terminal signals.</p>
+
+</section>
+
+		<section id="ObservableImpl[T].materialize" class="doc-node">
+			<div class="title"><h2>fn (ObservableImpl[T]) materialize <a href="#ObservableImpl[T].materialize">#</a></h2><a class="link" rel="noreferrer" target="_blank" href="https://github.com/ulises-jeremias/rxv/blob/master/notification.v#L73"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></a></div>
+<pre class="signature">
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> o <span class="token type_name">ObservableImpl</span><span class="token punctuation">[</span><span class="token type_name">T</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token function">materialize</span><span class="token punctuation">(</span>opts <span class="token punctuation">...</span><span class="token type_name">RxOption</span><span class="token punctuation">)</span> <span class="token operator">&amp;</span><span class="token type_name">ObservableImpl</span><span class="token punctuation">[</span><span class="token type_name">Notification</span><span class="token punctuation">[</span><span class="token type_name">T</span><span class="token punctuation">]</span><span class="token punctuation">]</span></code></pre>
+<p>materialize converts values and terminal signals into Notification values. An error notification is terminal; normal completion is represented by a completion notification before the materialized stream itself closes.</p>
+
+</section>
+
 		<section id="ObservableImpl[T].str" class="doc-node">
 			<div class="title"><h2>fn (ObservableImpl[T]) str <a href="#ObservableImpl[T].str">#</a></h2><a class="link" rel="noreferrer" target="_blank" href="https://github.com/ulises-jeremias/rxv/blob/master/observable.v#L13"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></a></div>
 <pre class="signature">
@@ -956,7 +1004,7 @@ exhaust system resources. Use <code>./bin/test</code> which runs them sequential
 		<section id="ObservableImpl[T].observe" class="doc-node">
 			<div class="title"><h2>fn (ObservableImpl[T]) observe <a href="#ObservableImpl[T].observe">#</a></h2><a class="link" rel="noreferrer" target="_blank" href="https://github.com/ulises-jeremias/rxv/blob/master/observable.v#L17"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></a></div>
 <pre class="signature">
-<code><span class="token keyword">fn</span> <span class="token punctuation">(</span><span class="token keyword">mut</span> o <span class="token type_name">ObservableImpl</span><span class="token punctuation">[</span><span class="token type_name">T</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token function">observe</span><span class="token punctuation">(</span>opts <span class="token punctuation">...</span><span class="token type_name">RxOption</span><span class="token punctuation">)</span> <span class="token builtin">chan</span> <span class="token type_name">Item</span><span class="token punctuation">[</span><span class="token type_name">T</span><span class="token punctuation">]</span></code></pre>
+<code><span class="token keyword">fn</span> <span class="token punctuation">(</span>o <span class="token operator">&amp;</span><span class="token type_name">ObservableImpl</span><span class="token punctuation">[</span><span class="token type_name">T</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token function">observe</span><span class="token punctuation">(</span>opts <span class="token punctuation">...</span><span class="token type_name">RxOption</span><span class="token punctuation">)</span> <span class="token builtin">chan</span> <span class="token type_name">Item</span><span class="token punctuation">[</span><span class="token type_name">T</span><span class="token punctuation">]</span></code></pre>
 
 
 </section>
@@ -1223,6 +1271,18 @@ exhaust system resources. Use <code>./bin/test</code> which runs them sequential
 
 </section>
 
+		<section id="NotificationKind" class="doc-node">
+			<div class="title"><h2>enum NotificationKind <a href="#NotificationKind">#</a></h2><a class="link" rel="noreferrer" target="_blank" href="https://github.com/ulises-jeremias/rxv/blob/master/notification.v#L6"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></a></div>
+<pre class="signature">
+<code><span class="token keyword">enum</span> <span class="token type_name">NotificationKind</span> <span class="token punctuation">{</span>
+	next
+	error
+	complete
+<span class="token punctuation">}</span></code></pre>
+<p>NotificationKind identifies a value or terminal signal in a materialized stream.</p>
+
+</section>
+
 		<section id="ObservationStrategy" class="doc-node">
 			<div class="title"><h2>enum ObservationStrategy <a href="#ObservationStrategy">#</a></h2><a class="link" rel="noreferrer" target="_blank" href="https://github.com/ulises-jeremias/rxv/blob/master/types.v#L36"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></a></div>
 <pre class="signature">
@@ -1277,6 +1337,19 @@ exhaust system resources. Use <code>./bin/test</code> which runs them sequential
 	err       <span class="token type_name">IError</span>
 <span class="token punctuation">}</span></code></pre>
 
+
+</section>
+
+		<section id="Notification" class="doc-node">
+			<div class="title"><h2>struct Notification <a href="#Notification">#</a></h2><a class="link" rel="noreferrer" target="_blank" href="https://github.com/ulises-jeremias/rxv/blob/master/notification.v#L13"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></a></div>
+<pre class="signature">
+<code><span class="token keyword">struct</span> <span class="token type_name">Notification</span><span class="token punctuation">[</span><span class="token type_name">T</span><span class="token punctuation">]</span> <span class="token punctuation">{</span>
+<span class="token keyword">pub</span><span class="token punctuation">:</span>
+	kind  <span class="token type_name">NotificationKind</span>
+	value <span class="token type_name">T</span>
+	err   <span class="token type_name">IError</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Notification is one value or terminal signal carried by a materialized stream.</p>
 
 </section>
 
@@ -1376,261 +1449,9 @@ exhaust system resources. Use <code>./bin/test</code> which runs them sequential
 </section>
 
 
-						<div class="footer">Powered by vdoc. Generated on: 25 Nov 2026 04:55:05</div>
+						<div class="footer">Powered by vdoc. Generated on: 10 Dec 2026 04:30:26</div>
 					</div>
-					<div class="doc-toc"><ul><li class="open"><a href="#readme_rxv">README</a></li>
-<li class="open"><a href="#catch_error_">fn catch_error_</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#concat">fn concat</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#concat_map_">fn concat_map_</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#count_">fn count_</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#create">fn create</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#debounce_">fn debounce_</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#defer_">fn defer_</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#empty">fn empty</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#finally_">fn finally_</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#flat_map_">fn flat_map_</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#from_channel">fn from_channel</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#from_error">fn from_error</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#from_slice">fn from_slice</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#interval">fn interval</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#just">fn just</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#map_">fn map_</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#max_">fn max_</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#merge">fn merge</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#min_">fn min_</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#new_channel_iterable">fn new_channel_iterable</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#new_create_iterable">fn new_create_iterable</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#new_slice_iterable">fn new_slice_iterable</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#of">fn of</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#on_error_resume_next">fn on_error_resume_next</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#parse_options">fn parse_options</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#range">fn range</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#reduce_">fn reduce_</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#repeat">fn repeat</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#sample">fn sample</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#scan_">fn scan_</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#skip_until">fn skip_until</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#take_until">fn take_until</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#throttle_first_">fn throttle_first_</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#throw">fn throw</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#timer">fn timer</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#with_buffer_size">fn with_buffer_size</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#with_context">fn with_context</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#with_eager_observation">fn with_eager_observation</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#with_error_strategy">fn with_error_strategy</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#with_pool">fn with_pool</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#BackpressureStrategy.from">fn BackpressureStrategy.from</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#CloseChannelStrategy.from">fn CloseChannelStrategy.from</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#ObservationStrategy.from">fn ObservationStrategy.from</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#OnErrorStrategy.from">fn OnErrorStrategy.from</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#Iterable">interface Iterable</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#Observable">interface Observable</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#ChannelIterable[T].observe">type ChannelIterable[T]</a>        <ul>
-<li><a href="#ChannelIterable[T].observe">fn observe</a></li>
-</ul>
-</li>
-<li class="open"><a href="#CompletedFn">type CompletedFn</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#CreateIterable[T].observe">type CreateIterable[T]</a>        <ul>
-<li><a href="#CreateIterable[T].observe">fn observe</a></li>
-</ul>
-</li>
-<li class="open"><a href="#ErrFn">type ErrFn</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#Item[T].is_error">type Item[T]</a>        <ul>
-<li><a href="#Item[T].is_error">fn is_error</a></li>
-<li><a href="#Item[T].get_value">fn get_value</a></li>
-<li><a href="#Item[T].send_context">fn send_context</a></li>
-</ul>
-</li>
-<li class="open"><a href="#MapFn">type MapFn</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#NextFn">type NextFn</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#ObservableImpl[T].str">type ObservableImpl[T]</a>        <ul>
-<li><a href="#ObservableImpl[T].str">fn str</a></li>
-<li><a href="#ObservableImpl[T].observe">fn observe</a></li>
-<li><a href="#ObservableImpl[T].time_interval">fn time_interval</a></li>
-<li><a href="#ObservableImpl[T].timestamp">fn timestamp</a></li>
-<li><a href="#ObservableImpl[T].filter">fn filter</a></li>
-<li><a href="#ObservableImpl[T].take">fn take</a></li>
-<li><a href="#ObservableImpl[T].take_while">fn take_while</a></li>
-<li><a href="#ObservableImpl[T].skip_while">fn skip_while</a></li>
-<li><a href="#ObservableImpl[T].start_with">fn start_with</a></li>
-<li><a href="#ObservableImpl[T].tap">fn tap</a></li>
-<li><a href="#ObservableImpl[T].ignore_elements">fn ignore_elements</a></li>
-<li><a href="#ObservableImpl[T].for_each">fn for_each</a></li>
-<li><a href="#ObservableImpl[T].distinct">fn distinct</a></li>
-<li><a href="#ObservableImpl[T].distinct_until_changed">fn distinct_until_changed</a></li>
-<li><a href="#ObservableImpl[T].first">fn first</a></li>
-<li><a href="#ObservableImpl[T].last">fn last</a></li>
-<li><a href="#ObservableImpl[T].default_if_empty">fn default_if_empty</a></li>
-<li><a href="#ObservableImpl[T].skip">fn skip</a></li>
-<li><a href="#ObservableImpl[T].take_last">fn take_last</a></li>
-<li><a href="#ObservableImpl[T].contains">fn contains</a></li>
-<li><a href="#ObservableImpl[T].is_empty">fn is_empty</a></li>
-<li><a href="#ObservableImpl[T].element_at">fn element_at</a></li>
-<li><a href="#ObservableImpl[T].all">fn all</a></li>
-<li><a href="#ObservableImpl[T].any">fn any</a></li>
-<li><a href="#ObservableImpl[T].find">fn find</a></li>
-<li><a href="#ObservableImpl[T].timeout">fn timeout</a></li>
-</ul>
-</li>
-<li class="open"><a href="#ObservableImpl[f64].average_f64">type ObservableImpl[f64]</a>        <ul>
-<li><a href="#ObservableImpl[f64].average_f64">fn average_f64</a></li>
-<li><a href="#ObservableImpl[f64].sum_f64">fn sum_f64</a></li>
-</ul>
-</li>
-<li class="open"><a href="#PredicateFn">type PredicateFn</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#ProducerFn">type ProducerFn</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#RxOption">type RxOption</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#SliceIterable[T].observe">type SliceIterable[T]</a>        <ul>
-<li><a href="#SliceIterable[T].observe">fn observe</a></li>
-</ul>
-</li>
-<li class="open"><a href="#BackpressureStrategy">enum BackpressureStrategy</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#CloseChannelStrategy">enum CloseChannelStrategy</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#ObservationStrategy">enum ObservationStrategy</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#OnErrorStrategy">enum OnErrorStrategy</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#ChannelIterable">struct ChannelIterable</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#CreateIterable">struct CreateIterable</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#Item">struct Item</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#ObservableImpl">struct ObservableImpl</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#Options">struct Options</a>        <ul>
-<li><a href="#Options.build_channel_t">fn build_channel_t</a></li>
-<li><a href="#Options.build_context">fn build_context</a></li>
-<li><a href="#Options.get_pool">fn get_pool</a></li>
-<li><a href="#Options.is_eager_observation">fn is_eager_observation</a></li>
-</ul>
-</li>
-<li class="open"><a href="#SliceIterable">struct SliceIterable</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#TimeInterval">struct TimeInterval</a>        <ul>
-</ul>
-</li>
-<li class="open"><a href="#Timestamp">struct Timestamp</a>        <ul>
-</ul>
-</li>
-</ul></div>
+					<div class="doc-toc"><ul><li><a href="#readme_rxv">Overview</a></li><li><details class="toc-group"><summary>Functions <span class="toc-count">(43)</span></summary><ul><li><a href="#catch_error_" title="catch_error_[T](o, handler, opts)">catch_error_<span class="toc-detail">[T](o, handler, opts)</span></a></li><li><a href="#concat" title="concat[T](observables, opts)">concat<span class="toc-detail">[T](observables, opts)</span></a></li><li><a href="#concat_map_" title="concat_map_[T, U](o, mapper, opts)">concat_map_<span class="toc-detail">[T, U](o, mapper, opts)</span></a></li><li><a href="#count_" title="count_[T](o, opts)">count_<span class="toc-detail">[T](o, opts)</span></a></li><li><a href="#create" title="create[T](producer)">create<span class="toc-detail">[T](producer)</span></a></li><li><a href="#debounce_" title="debounce_[T](o, delay_ms, opts)">debounce_<span class="toc-detail">[T](o, delay_ms, opts)</span></a></li><li><a href="#defer_" title="defer_[T](factory)">defer_<span class="toc-detail">[T](factory)</span></a></li><li><a href="#empty" title="empty[T]()">empty<span class="toc-detail">[T]()</span></a></li><li><a href="#finally_" title="finally_[T](o, callback, opts)">finally_<span class="toc-detail">[T](o, callback, opts)</span></a></li><li><a href="#flat_map_" title="flat_map_[T, U](o, mapper, opts)">flat_map_<span class="toc-detail">[T, U](o, mapper, opts)</span></a></li><li><a href="#from_channel" title="from_channel[T](ch)">from_channel<span class="toc-detail">[T](ch)</span></a></li><li><a href="#from_error" title="from_error[T](err)">from_error<span class="toc-detail">[T](err)</span></a></li><li><a href="#from_slice" title="from_slice[T](items)">from_slice<span class="toc-detail">[T](items)</span></a></li><li><a href="#interval" title="interval(period_ms)">interval<span class="toc-detail">(period_ms)</span></a></li><li><a href="#just" title="just[T](items)">just<span class="toc-detail">[T](items)</span></a></li><li><a href="#map_" title="map_[T, U](o, apply, opts)">map_<span class="toc-detail">[T, U](o, apply, opts)</span></a></li><li><a href="#max_" title="max_[T](o, less, opts)">max_<span class="toc-detail">[T](o, less, opts)</span></a></li><li><a href="#merge" title="merge[T](o1, o2, opts)">merge<span class="toc-detail">[T](o1, o2, opts)</span></a></li><li><a href="#min_" title="min_[T](o, less, opts)">min_<span class="toc-detail">[T](o, less, opts)</span></a></li><li><a href="#new_channel_iterable" title="new_channel_iterable[T](ch)">new_channel_iterable<span class="toc-detail">[T](ch)</span></a></li><li><a href="#new_create_iterable" title="new_create_iterable[T](producer)">new_create_iterable<span class="toc-detail">[T](producer)</span></a></li><li><a href="#new_slice_iterable" title="new_slice_iterable[T](items)">new_slice_iterable<span class="toc-detail">[T](items)</span></a></li><li><a href="#notification_complete" title="notification_complete[T]()">notification_complete<span class="toc-detail">[T]()</span></a></li><li><a href="#notification_error" title="notification_error[T](err)">notification_error<span class="toc-detail">[T](err)</span></a></li><li><a href="#notification_next" title="notification_next[T](value)">notification_next<span class="toc-detail">[T](value)</span></a></li><li><a href="#of" title="of[T](value)">of<span class="toc-detail">[T](value)</span></a></li><li><a href="#on_error_resume_next" title="on_error_resume_next[T](o, fallback, opts)">on_error_resume_next<span class="toc-detail">[T](o, fallback, opts)</span></a></li><li><a href="#parse_options" title="parse_options(opts)">parse_options<span class="toc-detail">(opts)</span></a></li><li><a href="#range" title="range(start, count)">range<span class="toc-detail">(start, count)</span></a></li><li><a href="#reduce_" title="reduce_[T, U](o, seed, accumulator, opts)">reduce_<span class="toc-detail">[T, U](o, seed, accumulator, opts)</span></a></li><li><a href="#repeat" title="repeat[T](value, count)">repeat<span class="toc-detail">[T](value, count)</span></a></li><li><a href="#sample" title="sample[T](o, period_ms, opts)">sample<span class="toc-detail">[T](o, period_ms, opts)</span></a></li><li><a href="#scan_" title="scan_[T, U](o, seed, accumulator, opts)">scan_<span class="toc-detail">[T, U](o, seed, accumulator, opts)</span></a></li><li><a href="#skip_until" title="skip_until[T, U](o, notifier, opts)">skip_until<span class="toc-detail">[T, U](o, notifier, opts)</span></a></li><li><a href="#take_until" title="take_until[T, U](o, notifier, opts)">take_until<span class="toc-detail">[T, U](o, notifier, opts)</span></a></li><li><a href="#throttle_first_" title="throttle_first_[T](o, delay_ms, opts)">throttle_first_<span class="toc-detail">[T](o, delay_ms, opts)</span></a></li><li><a href="#throw" title="throw[T](err)">throw<span class="toc-detail">[T](err)</span></a></li><li><a href="#timer" title="timer(delay_ms)">timer<span class="toc-detail">(delay_ms)</span></a></li><li><a href="#with_buffer_size" title="with_buffer_size(n)">with_buffer_size<span class="toc-detail">(n)</span></a></li><li><a href="#with_context" title="with_context(ctx)">with_context<span class="toc-detail">(ctx)</span></a></li><li><a href="#with_eager_observation" title="with_eager_observation()">with_eager_observation<span class="toc-detail">()</span></a></li><li><a href="#with_error_strategy" title="with_error_strategy(strategy)">with_error_strategy<span class="toc-detail">(strategy)</span></a></li><li><a href="#with_pool" title="with_pool(n)">with_pool<span class="toc-detail">(n)</span></a></li></ul></details></li><li><details class="toc-group"><summary>Types <span class="toc-count">(30)</span></summary><ul><li><details><summary><a href="#BackpressureStrategy">enum BackpressureStrategy</a></summary><ul><li><a href="#BackpressureStrategy.from" title="BackpressureStrategy.from[W](input)">BackpressureStrategy.from<span class="toc-detail">[W](input)</span></a></li></ul></details></li><li><a href="#ChannelIterable">struct ChannelIterable</a></li><li><details><summary>type ChannelIterable[T]</summary><ul><li><a href="#ChannelIterable[T].observe" title="(mut i ChannelIterable[T]) observe(opts)"><span class="toc-detail">(mut i ChannelIterable[T]) </span>observe<span class="toc-detail">(opts)</span></a></li></ul></details></li><li><details><summary><a href="#CloseChannelStrategy">enum CloseChannelStrategy</a></summary><ul><li><a href="#CloseChannelStrategy.from" title="CloseChannelStrategy.from[W](input)">CloseChannelStrategy.from<span class="toc-detail">[W](input)</span></a></li></ul></details></li><li><a href="#CompletedFn">type CompletedFn</a></li><li><a href="#CreateIterable">struct CreateIterable</a></li><li><details><summary>type CreateIterable[T]</summary><ul><li><a href="#CreateIterable[T].observe" title="(mut i CreateIterable[T]) observe(opts)"><span class="toc-detail">(mut i CreateIterable[T]) </span>observe<span class="toc-detail">(opts)</span></a></li></ul></details></li><li><a href="#ErrFn">type ErrFn</a></li><li><a href="#Item">struct Item</a></li><li><details><summary>type Item[T]</summary><ul><li><a href="#Item[T].is_error" title="(i Item[T]) is_error()"><span class="toc-detail">(i Item[T]) </span>is_error<span class="toc-detail">()</span></a></li><li><a href="#Item[T].get_value" title="(i Item[T]) get_value()"><span class="toc-detail">(i Item[T]) </span>get_value<span class="toc-detail">()</span></a></li><li><a href="#Item[T].send_context" title="(i Item[T]) send_context(done, ch)"><span class="toc-detail">(i Item[T]) </span>send_context<span class="toc-detail">(done, ch)</span></a></li></ul></details></li><li><a href="#Iterable">interface Iterable</a></li><li><a href="#MapFn">type MapFn</a></li><li><a href="#NextFn">type NextFn</a></li><li><a href="#Notification">struct Notification</a></li><li><details><summary><a href="#NotificationKind">enum NotificationKind</a></summary><ul><li><a href="#NotificationKind.from" title="NotificationKind.from[W](input)">NotificationKind.from<span class="toc-detail">[W](input)</span></a></li></ul></details></li><li><a href="#Observable">interface Observable</a></li><li><a href="#ObservableImpl">struct ObservableImpl</a></li><li><details><summary>type ObservableImpl[Notification[T]]</summary><ul><li><a href="#ObservableImpl[Notification[T]].dematerialize" title="(mut o ObservableImpl[Notification[T]]) dematerialize(opts)"><span class="toc-detail">(mut o ObservableImpl[Notification[T]]) </span>dematerialize<span class="toc-detail">(opts)</span></a></li></ul></details></li><li><details><summary>type ObservableImpl[T]</summary><ul><li><a href="#ObservableImpl[T].materialize" title="(mut o ObservableImpl[T]) materialize(opts)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>materialize<span class="toc-detail">(opts)</span></a></li><li><a href="#ObservableImpl[T].str" title="(o ObservableImpl[T]) str()"><span class="toc-detail">(o ObservableImpl[T]) </span>str<span class="toc-detail">()</span></a></li><li><a href="#ObservableImpl[T].observe" title="(o &amp;ObservableImpl[T]) observe(opts)"><span class="toc-detail">(o &amp;ObservableImpl[T]) </span>observe<span class="toc-detail">(opts)</span></a></li><li><a href="#ObservableImpl[T].time_interval" title="(mut o ObservableImpl[T]) time_interval(opts)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>time_interval<span class="toc-detail">(opts)</span></a></li><li><a href="#ObservableImpl[T].timestamp" title="(mut o ObservableImpl[T]) timestamp(opts)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>timestamp<span class="toc-detail">(opts)</span></a></li><li><a href="#ObservableImpl[T].filter" title="(mut o ObservableImpl[T]) filter(predicate, opts)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>filter<span class="toc-detail">(predicate, opts)</span></a></li><li><a href="#ObservableImpl[T].take" title="(mut o ObservableImpl[T]) take(n, opts)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>take<span class="toc-detail">(n, opts)</span></a></li><li><a href="#ObservableImpl[T].take_while" title="(mut o ObservableImpl[T]) take_while(predicate, opts)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>take_while<span class="toc-detail">(predicate, opts)</span></a></li><li><a href="#ObservableImpl[T].skip_while" title="(mut o ObservableImpl[T]) skip_while(predicate, opts)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>skip_while<span class="toc-detail">(predicate, opts)</span></a></li><li><a href="#ObservableImpl[T].start_with" title="(mut o ObservableImpl[T]) start_with(items)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>start_with<span class="toc-detail">(items)</span></a></li><li><a href="#ObservableImpl[T].tap" title="(mut o ObservableImpl[T]) tap(side_effect)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>tap<span class="toc-detail">(side_effect)</span></a></li><li><a href="#ObservableImpl[T].ignore_elements" title="(mut o ObservableImpl[T]) ignore_elements()"><span class="toc-detail">(mut o ObservableImpl[T]) </span>ignore_elements<span class="toc-detail">()</span></a></li><li><a href="#ObservableImpl[T].for_each" title="(mut o ObservableImpl[T]) for_each(next_fn, err_fn, completed_fn, opts)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>for_each<span class="toc-detail">(next_fn, err_fn, completed_fn, opts)</span></a></li><li><a href="#ObservableImpl[T].distinct" title="(mut o ObservableImpl[T]) distinct(opts)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>distinct<span class="toc-detail">(opts)</span></a></li><li><a href="#ObservableImpl[T].distinct_until_changed" title="(mut o ObservableImpl[T]) distinct_until_changed(opts)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>distinct_until_changed<span class="toc-detail">(opts)</span></a></li><li><a href="#ObservableImpl[T].first" title="(mut o ObservableImpl[T]) first(opts)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>first<span class="toc-detail">(opts)</span></a></li><li><a href="#ObservableImpl[T].last" title="(mut o ObservableImpl[T]) last(opts)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>last<span class="toc-detail">(opts)</span></a></li><li><a href="#ObservableImpl[T].default_if_empty" title="(mut o ObservableImpl[T]) default_if_empty(default_value)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>default_if_empty<span class="toc-detail">(default_value)</span></a></li><li><a href="#ObservableImpl[T].skip" title="(mut o ObservableImpl[T]) skip(n, opts)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>skip<span class="toc-detail">(n, opts)</span></a></li><li><a href="#ObservableImpl[T].take_last" title="(mut o ObservableImpl[T]) take_last(n, opts)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>take_last<span class="toc-detail">(n, opts)</span></a></li><li><a href="#ObservableImpl[T].contains" title="(mut o ObservableImpl[T]) contains(pred, opts)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>contains<span class="toc-detail">(pred, opts)</span></a></li><li><a href="#ObservableImpl[T].is_empty" title="(mut o ObservableImpl[T]) is_empty(opts)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>is_empty<span class="toc-detail">(opts)</span></a></li><li><a href="#ObservableImpl[T].element_at" title="(mut o ObservableImpl[T]) element_at(index, opts)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>element_at<span class="toc-detail">(index, opts)</span></a></li><li><a href="#ObservableImpl[T].all" title="(mut o ObservableImpl[T]) all(pred, opts)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>all<span class="toc-detail">(pred, opts)</span></a></li><li><a href="#ObservableImpl[T].any" title="(mut o ObservableImpl[T]) any(pred, opts)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>any<span class="toc-detail">(pred, opts)</span></a></li><li><a href="#ObservableImpl[T].find" title="(mut o ObservableImpl[T]) find(pred, opts)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>find<span class="toc-detail">(pred, opts)</span></a></li><li><a href="#ObservableImpl[T].timeout" title="(mut o ObservableImpl[T]) timeout(timeout_ms, opts)"><span class="toc-detail">(mut o ObservableImpl[T]) </span>timeout<span class="toc-detail">(timeout_ms, opts)</span></a></li></ul></details></li><li><details><summary>type ObservableImpl[f64]</summary><ul><li><a href="#ObservableImpl[f64].average_f64" title="(mut o ObservableImpl[f64]) average_f64(opts)"><span class="toc-detail">(mut o ObservableImpl[f64]) </span>average_f64<span class="toc-detail">(opts)</span></a></li><li><a href="#ObservableImpl[f64].sum_f64" title="(mut o ObservableImpl[f64]) sum_f64(opts)"><span class="toc-detail">(mut o ObservableImpl[f64]) </span>sum_f64<span class="toc-detail">(opts)</span></a></li></ul></details></li><li><details><summary><a href="#ObservationStrategy">enum ObservationStrategy</a></summary><ul><li><a href="#ObservationStrategy.from" title="ObservationStrategy.from[W](input)">ObservationStrategy.from<span class="toc-detail">[W](input)</span></a></li></ul></details></li><li><details><summary><a href="#OnErrorStrategy">enum OnErrorStrategy</a></summary><ul><li><a href="#OnErrorStrategy.from" title="OnErrorStrategy.from[W](input)">OnErrorStrategy.from<span class="toc-detail">[W](input)</span></a></li></ul></details></li><li><details><summary><a href="#Options">struct Options</a></summary><ul><li><a href="#Options.build_channel_t" title="(o Options) build_channel_t[T]()"><span class="toc-detail">(o Options) </span>build_channel_t<span class="toc-detail">[T]()</span></a></li><li><a href="#Options.build_context" title="(mut o Options) build_context(parent)"><span class="toc-detail">(mut o Options) </span>build_context<span class="toc-detail">(parent)</span></a></li><li><a href="#Options.get_pool" title="(o Options) get_pool()"><span class="toc-detail">(o Options) </span>get_pool<span class="toc-detail">()</span></a></li><li><a href="#Options.is_eager_observation" title="(o Options) is_eager_observation()"><span class="toc-detail">(o Options) </span>is_eager_observation<span class="toc-detail">()</span></a></li></ul></details></li><li><a href="#PredicateFn">type PredicateFn</a></li><li><a href="#ProducerFn">type ProducerFn</a></li><li><a href="#RxOption">type RxOption</a></li><li><a href="#SliceIterable">struct SliceIterable</a></li><li><details><summary>type SliceIterable[T]</summary><ul><li><a href="#SliceIterable[T].observe" title="(mut i SliceIterable[T]) observe(opts)"><span class="toc-detail">(mut i SliceIterable[T]) </span>observe<span class="toc-detail">(opts)</span></a></li></ul></details></li><li><a href="#TimeInterval">struct TimeInterval</a></li><li><a href="#Timestamp">struct Timestamp</a></li></ul></details></li></ul></div>
 				</div>
 			</div>
 		</div>
