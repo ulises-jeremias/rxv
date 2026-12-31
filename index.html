@@ -366,6 +366,34 @@
 <td>Interleave emissions from two observables</td>
 </tr>
 <tr>
+<td><code>merge_many[T](observables)</code></td>
+<td>Interleave emissions from N observables</td>
+</tr>
+<tr>
+<td><code>merge_all[T](mut o)</code></td>
+<td>Flatten observable of observables concurrently</td>
+</tr>
+<tr>
+<td><code>merge_map_[T, U](mut o, fn)</code></td>
+<td>Map to inner observables, merge concurrently</td>
+</tr>
+<tr>
+<td><code>zip_[T, U](mut o1, mut o2)</code></td>
+<td>Pair items at the same index</td>
+</tr>
+<tr>
+<td><code>combine_latest_[T, U](mut o1, mut o2)</code></td>
+<td>Emit latest pair when either emits</td>
+</tr>
+<tr>
+<td><code>fork_join_[T](observables)</code></td>
+<td>Emit final value of each once all complete</td>
+</tr>
+<tr>
+<td><code>amb[T](observables...)</code></td>
+<td>Emit solely from the first observable to emit</td>
+</tr>
+<tr>
 <td><code>.pairwise()</code></td>
 <td>Emit consecutive pairs of values</td>
 </tr>
@@ -376,6 +404,29 @@
 <tr>
 <td><code>concat[T](observables)</code></td>
 <td>Emit all items from each observable in sequence</td>
+</tr>
+</tbody>
+</table>
+<h3 id="error-handling-timing">Error Handling &amp; Timing</h3>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>retry_[T](factory, max_retries)</code></td>
+<td>Resubscribe on error up to N times</td>
+</tr>
+<tr>
+<td><code>retry_when_[T, U](factory, notifier)</code></td>
+<td>Resubscribe when notifier emits</td>
+</tr>
+<tr>
+<td><code>.delay(ms)</code></td>
+<td>Shift emitted values forward by <code>ms</code> milliseconds</td>
 </tr>
 </tbody>
 </table>
@@ -509,7 +560,7 @@ exhaust system resources. Use <code>./bin/test</code> which runs them sequential
 </section>
 
 
-						<div class="footer">Powered by vdoc. Generated on: 31 Dec 2026 17:27:50</div>
+						<div class="footer">Powered by vdoc. Generated on: 31 Dec 2026 17:37:59</div>
 					</div>
 					
 				</div>
