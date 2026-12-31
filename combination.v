@@ -108,3 +108,112 @@ pub fn concat[T](observables []&ObservableImpl[T], opts ...RxOption) &Observable
 		parent: context.background()
 	}
 }
+
+// Pair holds two values in source order, even when their types differ.
+pub struct Pair[T, U] {
+pub:
+	first  T
+	second U
+}
+
+fn obs_pairwise_run[T](src chan Item[T], next chan Item[Pair[T, T]]) {
+	defer {
+		next.close()
+	}
+	mut previous := Item[T]{
+		err: none
+	}
+	for {
+		mut item := Item[T]{
+			err: none
+		}
+		match src.try_pop(mut item) {
+			.closed { return }
+			.success {
+				if item.is_error() {
+					next <- from_error[Pair[T, T]](item.err)
+					return
+				}
+				if !item.has_value {
+					continue
+				}
+				if previous.has_value {
+					next <- of[Pair[T, T]](Pair[T, T]{ first: previous.value, second: item.value })
+				}
+				previous = item
+			}
+			else { time.sleep(poll_sleep) }
+		}
+	}
+}
+
+// pairwise emits consecutive values as (previous, current), starting with the second value.
+pub fn (mut o ObservableImpl[T]) pairwise(opts ...RxOption) &ObservableImpl[Pair[T, T]] {
+	mut option := parse_options(...opts)
+	next := option.build_channel_t[Pair[T, T]]()
+	spawn obs_pairwise_run[T](o.ch, next)
+	return &ObservableImpl[Pair[T, T]]{
+		ch:     next
+		parent: o.parent
+	}
+}
+
+fn obs_with_latest_from_run[T, U](src chan Item[T], other chan Item[U], next chan Item[Pair[T, U]]) {
+	defer {
+		next.close()
+	}
+	mut latest := Item[U]{
+		err: none
+	}
+	mut done := false
+	for {
+		if !done {
+			// Pick up queued updates without letting a busy secondary starve the source.
+			for _ in 0 .. other.len + 1 {
+				mut update := Item[U]{
+					err: none
+				}
+				status := other.try_pop(mut update)
+				if status != .success {
+					done = status == .closed
+					break
+				}
+				if update.is_error() {
+					next <- from_error[Pair[T, U]](update.err)
+					return
+				}
+				if update.has_value {
+					latest = update
+				}
+			}
+		}
+		mut item := Item[T]{
+			err: none
+		}
+		match src.try_pop(mut item) {
+			.closed { return }
+			.success {
+				if item.is_error() {
+					next <- from_error[Pair[T, U]](item.err)
+					return
+				}
+				if item.has_value && latest.has_value {
+					next <- of[Pair[T, U]](Pair[T, U]{ first: item.value, second: latest.value })
+				}
+			}
+			else { time.sleep(poll_sleep) }
+		}
+	}
+}
+
+// with_latest_from_ pairs each source value with the latest value from other.
+// Source values before the first update are skipped. Closing other retains its last value.
+pub fn with_latest_from_[T, U](mut source ObservableImpl[T], mut other ObservableImpl[U], opts ...RxOption) &ObservableImpl[Pair[T, U]] {
+	mut option := parse_options(...opts)
+	next := option.build_channel_t[Pair[T, U]]()
+	spawn obs_with_latest_from_run[T, U](source.ch, other.ch, next)
+	return &ObservableImpl[Pair[T, U]]{
+		ch:     next
+		parent: source.parent
+	}
+}

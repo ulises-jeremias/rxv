@@ -46,3 +46,107 @@ fn test_concat() {
 	}
 	assert results == [1, 2, 3, 4]
 }
+
+fn test_pairwise_overlaps_and_keeps_zero_values() {
+	mut input := rxv.just[int](0, 2, 3)
+	mut paired := input.pairwise()
+	ch := paired.observe()
+	first := <-ch or { panic('expected first pair') }
+	assert first.value.first == 0 && first.value.second == 2
+	second := <-ch or { panic('expected second pair') }
+	assert second.value.first == 2 && second.value.second == 3
+	_ := <-ch or { return }
+	assert false
+}
+
+fn test_pairwise_single_value_has_no_pair() {
+	mut input := rxv.just[int](7)
+	mut paired := input.pairwise()
+	ch := paired.observe()
+	_ := <-ch or { return }
+	assert false
+}
+
+fn test_pairwise_forwards_errors() {
+	mut input := rxv.throw[int](error('failed'))
+	mut paired := input.pairwise()
+	ch := paired.observe()
+	item := <-ch or { panic('expected error') }
+	assert item.is_error()
+	assert item.err.msg() == 'failed'
+	_ := <-ch or { return }
+	assert false
+}
+
+fn test_with_latest_from_only_the_source_emits() {
+	source := chan rxv.Item[int]{}
+	updates := chan rxv.Item[string]{}
+	mut input := rxv.from_channel[int](source)
+	mut other := rxv.from_channel[string](updates)
+	mut paired := rxv.with_latest_from_[int, string](mut input, mut other)
+	ch := paired.observe()
+	source <- rxv.of[int](1)
+	updates <- rxv.of[string]('old')
+	updates <- rxv.of[string]('new')
+	source <- rxv.of[int](2)
+	first := <-ch or { panic('expected first pair') }
+	assert first.value.first == 2 && first.value.second == 'new'
+	updates.close()
+	source <- rxv.of[int](3)
+	source.close()
+	second := <-ch or { panic('expected second pair') }
+	assert second.value.first == 3 && second.value.second == 'new'
+	_ := <-ch or { return }
+	assert false
+}
+
+fn test_with_latest_from_empty_secondary_emits_nothing() {
+	mut input := rxv.just[int](1, 2)
+	mut other := rxv.empty[string]()
+	mut paired := rxv.with_latest_from_[int, string](mut input, mut other)
+	ch := paired.observe()
+	_ := <-ch or { return }
+	assert false
+}
+
+fn test_with_latest_from_uses_the_last_buffered_update() {
+	updates := chan rxv.Item[int]{cap: 2}
+	updates <- rxv.of[int](8)
+	updates <- rxv.of[int](0)
+	updates.close()
+	mut input := rxv.just[int](1)
+	mut other := rxv.from_channel[int](updates)
+	mut paired := rxv.with_latest_from_[int, int](mut input, mut other, rxv.with_buffer_size(1))
+	ch := paired.observe()
+	item := <-ch or { panic('expected pair') }
+	assert item.has_value
+	assert item.value.first == 1 && item.value.second == 0
+	_ := <-ch or { return }
+	assert false
+}
+
+fn test_with_latest_from_forwards_source_error_before_an_update() {
+	mut input := rxv.throw[int](error('source failed'))
+	mut other := rxv.empty[string]()
+	mut paired := rxv.with_latest_from_[int, string](mut input, mut other)
+	ch := paired.observe()
+	item := <-ch or { panic('expected error') }
+	assert item.is_error()
+	assert item.err.msg() == 'source failed'
+	_ := <-ch or { return }
+	assert false
+}
+
+fn test_with_latest_from_forwards_secondary_error() {
+	source := chan rxv.Item[int]{}
+	mut input := rxv.from_channel[int](source)
+	mut other := rxv.throw[string](error('update failed'))
+	mut paired := rxv.with_latest_from_[int, string](mut input, mut other)
+	ch := paired.observe()
+	item := <-ch or { panic('expected error') }
+	assert item.is_error()
+	assert item.err.msg() == 'update failed'
+	source.close()
+	_ := <-ch or { return }
+	assert false
+}

@@ -163,6 +163,8 @@ Functions that create new Observables.
 | Function | Description |
 |----------|-------------|
 | `merge[T](mut o1, mut o2)` | Interleave emissions from two observables |
+| `.pairwise()` | Emit adjacent values as `Pair[T, T]` |
+| `with_latest_from_[T, U](mut o, mut other)` | Pair source values with the latest update |
 | `concat[T](observables []&ObservableImpl[T])` | Emit all items from each observable sequentially |
 
 ---

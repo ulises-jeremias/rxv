@@ -330,6 +330,34 @@ mut n := rxv.count_[string](mut obs)
 
 ## Combination Operators
 
+### `pairwise`
+
+Emits each adjacent pair as a `Pair[T, T]`. The previous value is `first` and the
+current one is `second`. A source with fewer than two values emits no pairs.
+
+```v ignore
+mut source := rxv.just[int](1, 2, 3)
+mut pairs := source.pairwise()
+// emits: (1, 2), (2, 3)
+```
+
+### `with_latest_from_[T, U]`
+
+Only the source triggers an emission. Each `Pair[T, U]` holds the source value in
+`first` and the latest update in `second`. Source values before the first update
+are skipped. When the updates finish, the last value remains available until the
+source completes. An error on either input ends the output with that error.
+
+```v ignore
+mut source := rxv.just[int](1, 2)
+updates := chan rxv.Item[string]{cap: 1}
+updates <- rxv.of[string]('ready')
+updates.close()
+mut other := rxv.from_channel[string](updates)
+mut pairs := rxv.with_latest_from_[int, string](mut source, mut other)
+// emits: (1, 'ready'), (2, 'ready')
+```
+
 ### `merge[T]`
 
 Interleaves emissions from two observables.
