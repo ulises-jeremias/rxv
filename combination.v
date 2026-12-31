@@ -158,6 +158,27 @@ pub fn (mut o ObservableImpl[T]) pairwise(opts ...RxOption) &ObservableImpl[Pair
 	}
 }
 
+// Drain a bounded batch so a busy secondary cannot starve the source.
+fn obs_latest_updates[U](other chan Item[U], previous Item[U], limit int) (Item[U], bool) {
+	mut latest := previous
+	for _ in 0 .. limit {
+		mut update := Item[U]{
+			err: none
+		}
+		status := other.try_pop(mut update)
+		if status != .success {
+			return latest, status == .closed
+		}
+		if update.is_error() {
+			return update, true
+		}
+		if update.has_value {
+			latest = update
+		}
+	}
+	return latest, false
+}
+
 fn obs_with_latest_from_run[T, U](src chan Item[T], other chan Item[U], next chan Item[Pair[T, U]]) {
 	defer {
 		next.close()
@@ -168,23 +189,11 @@ fn obs_with_latest_from_run[T, U](src chan Item[T], other chan Item[U], next cha
 	mut done := false
 	for {
 		if !done {
-			// Pick up queued updates without letting a busy secondary starve the source.
-			for _ in 0 .. other.len + 1 {
-				mut update := Item[U]{
-					err: none
-				}
-				status := other.try_pop(mut update)
-				if status != .success {
-					done = status == .closed
-					break
-				}
-				if update.is_error() {
-					next <- from_error[Pair[T, U]](update.err)
-					return
-				}
-				if update.has_value {
-					latest = update
-				}
+			// Also poll unbuffered updates while the source is idle.
+			latest, done = obs_latest_updates[U](other, latest, other.len + 1)
+			if latest.is_error() {
+				next <- from_error[Pair[T, U]](latest.err)
+				return
 			}
 		}
 		mut item := Item[T]{
@@ -196,6 +205,14 @@ fn obs_with_latest_from_run[T, U](src chan Item[T], other chan Item[U], next cha
 				if item.is_error() {
 					next <- from_error[Pair[T, U]](item.err)
 					return
+				}
+				// A producer may have queued an update and then this item between polls.
+				if !done && other.len > 0 {
+					latest, done = obs_latest_updates[U](other, latest, other.len)
+					if latest.is_error() {
+						next <- from_error[Pair[T, U]](latest.err)
+						return
+					}
 				}
 				if item.has_value && latest.has_value {
 					next <- of[Pair[T, U]](Pair[T, U]{ first: item.value, second: latest.value })

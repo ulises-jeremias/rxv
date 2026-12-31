@@ -1,3 +1,4 @@
+import time
 import ulises_jeremias.rxv
 
 fn test_merge() {
@@ -149,4 +150,29 @@ fn test_with_latest_from_forwards_secondary_error() {
 	source.close()
 	_ := <-ch or { return }
 	assert false
+}
+
+fn test_with_latest_from_picks_up_each_update_before_the_source_value() {
+	source := chan rxv.Item[int]{cap: 1}
+	updates := chan rxv.Item[int]{cap: 1}
+	mut input := rxv.from_channel[int](source)
+	mut other := rxv.from_channel[int](updates)
+	mut paired := rxv.with_latest_from_[int, int](mut input, mut other)
+	ch := paired.observe()
+	for n in 0 .. 50 {
+		updates <- rxv.of[int](n)
+		source <- rxv.of[int](n)
+		select {
+			pair := <-ch {
+				assert pair.has_value
+				assert pair.value.first == n
+				assert pair.value.second == n
+			}
+			2 * time.second {
+				assert false, 'source item was dropped'
+			}
+		}
+	}
+	source.close()
+	updates.close()
 }
