@@ -295,6 +295,7 @@ Step-by-step guides in [docs/tutorials/](docs/tutorials/):
 3. [Filtering](docs/tutorials/03-filtering.md)
 4. [Transforming](docs/tutorials/04-transforming.md)
 5. [Error Handling](docs/tutorials/05-error-handling.md)
+6. [Combining Observables](docs/tutorials/06-combining.md)
 
 ---
 
