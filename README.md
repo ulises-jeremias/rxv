@@ -191,7 +191,7 @@ fn main() {
 |----------|-------------|
 | `merge[T](mut o1, mut o2)` | Interleave emissions from two observables |
 | `.pairwise()` | Emit consecutive pairs of values |
-| `with_latest_from_[T, U](mut o, mut other)` | Pair source values with the latest update |
+| `with_latest_from_[T, U](mut o, mut other)` | Pair with the latest observed update |
 | `concat[T](observables)` | Emit all items from each observable in sequence |
 
 ### Mathematical *(f64 only)*

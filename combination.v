@@ -223,8 +223,10 @@ fn obs_with_latest_from_run[T, U](src chan Item[T], other chan Item[U], next cha
 	}
 }
 
-// with_latest_from_ pairs each source value with the latest value from other.
-// Source values before the first update are skipped. Closing other retains its last value.
+// with_latest_from_ pairs each source value with the latest update observed by the worker.
+// After reading the source, it rechecks buffered updates and skips the value if none has
+// been observed yet. Sends on the two channels have no shared order.
+// Closing other retains its last value.
 pub fn with_latest_from_[T, U](mut source ObservableImpl[T], mut other ObservableImpl[U], opts ...RxOption) &ObservableImpl[Pair[T, U]] {
 	mut option := parse_options(...opts)
 	next := option.build_channel_t[Pair[T, U]]()

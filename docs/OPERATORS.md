@@ -344,9 +344,14 @@ mut pairs := source.pairwise()
 ### `with_latest_from_[T, U]`
 
 Only the source triggers an emission. Each `Pair[T, U]` holds the source value in
-`first` and the latest update in `second`. Source values before the first update
-are skipped. When the updates finish, the last value remains available until the
-source completes. An error on either input ends the output with that error.
+`first` and the latest update observed by the worker in `second`. After reading a
+source value, the worker rechecks buffered updates before pairing. If it has not
+observed any update by then, it skips that source value.
+
+The two channels do not record a shared send order. An update queued during the
+recheck can therefore pair with a source value that was sent earlier. When the
+updates finish, the last value remains available until the source completes. An
+error on either input ends the output with that error.
 
 ```v ignore
 mut source := rxv.just[int](1, 2)
