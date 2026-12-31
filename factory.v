@@ -80,37 +80,39 @@ pub fn repeat[T](value T, count int) &ObservableImpl[T] {
 	return from_slice[T](items)
 }
 
-// defer_ evaluates the factory lazily on each subscribe.
-fn defer_producer_run[T](factory fn () &ObservableImpl[T], done chan int, ch chan Item[T]) {
+// defer_ evaluates the factory inside a worker goroutine and forwards its emissions.
+fn obs_defer_run[T](factory fn () &ObservableImpl[T], next chan Item[T]) {
+	defer {
+		next.close()
+	}
 	mut obs := factory()
 	src := obs.observe()
 	for {
-		mut dv := int(0)
-		ds := done.try_pop(mut dv)
-		if ds == .success || ds == .closed {
-			break
-		}
 		mut item := Item[T]{
 			has_value: false
 			err:       none
 		}
 		s := src.try_pop(mut item)
 		if s == .success {
-			item.send_context(done, ch)
+			next <- item
+			if item.is_error() {
+				return
+			}
 		} else if s == .closed {
-			break
+			return
 		} else {
-			time.sleep(10 * time.microsecond)
+			time.sleep(poll_sleep)
 		}
 	}
 }
 
 pub fn defer_[T](factory fn () &ObservableImpl[T]) &ObservableImpl[T] {
-	producer := fn [factory] [T](mut ctx context.Context, ch chan Item[T]) {
-		done := ctx.done()
-		defer_producer_run[T](factory, done, ch)
+	next := chan Item[T]{}
+	spawn obs_defer_run[T](factory, next)
+	return &ObservableImpl[T]{
+		ch:     next
+		parent: context.background()
 	}
-	return create[T](ProducerFn[T](producer))
 }
 
 // interval_emit is a named helper for spawn in interval.

@@ -17,6 +17,7 @@ Welcome to the RxV documentation — a ReactiveX implementation for the
 | [Tutorial 03 — Filtering](tutorials/03-filtering.md) | `filter`, `take`, `first`, `last`, `distinct` |
 | [Tutorial 04 — Transforming](tutorials/04-transforming.md) | `map_`, `flat_map_`, `scan_`, `reduce_` |
 | [Tutorial 05 — Error Handling](tutorials/05-error-handling.md) | `throw`, `empty`, error propagation |
+| [Tutorial 06 — Combining](tutorials/06-combining.md) | `merge`, `concat`, `zip_`, `combine_latest_` |
 
 ---
 
@@ -42,7 +43,7 @@ Welcome to the RxV documentation — a ReactiveX implementation for the
 
 **Combine streams**
 → [Combination operators](API.md#combination-operators) —
-`merge`, `concat`
+`merge`, `merge_many`, `concat`, `zip_`, `combine_latest_`, `fork_join_`, `amb`
 
 **Handle errors**
 → [Tutorial 05](tutorials/05-error-handling.md)

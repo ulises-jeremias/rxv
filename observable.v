@@ -458,7 +458,7 @@ pub fn (mut o ObservableImpl[T]) ignore_elements() &ObservableImpl[T] {
 
 // ---- for_each -------------------------------------------------------------
 
-fn obs_for_each_bridge[T](bridge chan T, src chan Item[T], signal chan int) {
+fn obs_for_each_bridge[T](bridge chan Item[T], src chan Item[T], signal chan int) {
 	for {
 		mut item := Item[T]{
 			has_value: false
@@ -470,7 +470,7 @@ fn obs_for_each_bridge[T](bridge chan T, src chan Item[T], signal chan int) {
 				break
 			}
 			if item.has_value {
-				bridge <- item.get_value()
+				bridge <- item
 			}
 		} else if s == .closed {
 			break
@@ -488,14 +488,17 @@ pub fn (mut o ObservableImpl[T]) for_each(next_fn NextFn[T], err_fn ErrFn, compl
 	src := o.ch
 	signal := chan int{cap: 1}
 
-	bridge := chan T{cap: option.buffer_size}
+	bridge := option.build_channel_t[T]()
 	spawn obs_for_each_bridge[T](bridge, src, signal)
 
 	for {
-		mut v := T{}
-		sv := bridge.try_pop(mut v)
+		mut item := Item[T]{
+			has_value: false
+			err:       none
+		}
+		sv := bridge.try_pop(mut item)
 		if sv == .success {
-			next_fn(v)
+			next_fn(item.get_value())
 		} else if sv == .closed {
 			break
 		} else {

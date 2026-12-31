@@ -81,6 +81,28 @@ Emits `0` once after `delay_ms` milliseconds.
 mut obs := rxv.timer(500) // emits 0 after 500ms
 ```
 
+### `from_channel[T]`
+
+Wraps an existing `chan Item[T]` as an observable.
+
+```v ignore
+ch := chan rxv.Item[int]{cap: 2}
+ch <- rxv.of[int](1)
+ch <- rxv.of[int](2)
+ch.close()
+mut obs := rxv.from_channel[int](ch)
+```
+
+### `defer_[T]`
+
+Invokes `factory` inside a worker goroutine and forwards its emissions.
+
+```v ignore
+mut obs := rxv.defer_[int](fn () &rxv.ObservableImpl[int] {
+	return rxv.just[int](1, 2, 3)
+})
+```
+
 ---
 
 ## Filtering Operators
@@ -99,6 +121,42 @@ mut even := rxv.just[int](1, 2, 3, 4).filter(fn (v int) bool {
 ```v ignore
 mut first3 := rxv.range(0, 100).take(3)
 // emits: 0, 1, 2
+```
+
+### `.take_while` and `take_until[T, U]`
+
+`take_while` emits while the predicate returns true. `take_until` emits until a
+notifier observable emits any item.
+
+```v ignore
+mut obs := rxv.just[int](1, 2, 5, 1).take_while(fn (v int) bool {
+	return v < 5
+})
+// emits: 1, 2
+```
+
+```v ignore
+mut source := rxv.interval(20)
+mut stop := rxv.timer(50)
+mut limited := rxv.take_until[int, int](mut source, mut stop)
+```
+
+### `.skip_while` and `skip_until[T, U]`
+
+`skip_while` drops items while the predicate returns true. `skip_until` drops
+items until a notifier observable emits any item.
+
+```v ignore
+mut obs := rxv.just[int](1, 2, 5, 1).skip_while(fn (v int) bool {
+	return v < 5
+})
+// emits: 5, 1
+```
+
+```v ignore
+mut source := rxv.interval(20)
+mut start := rxv.timer(50)
+mut gated := rxv.skip_until[int, int](mut source, mut start)
 ```
 
 ### `.first`
@@ -326,6 +384,22 @@ mut n := rxv.count_[string](mut obs)
 // emits: 3
 ```
 
+### `min_[T]` and `max_[T]`
+
+Emit the smallest or largest item according to a comparator function `less`.
+
+```v ignore
+mut obs := rxv.just[int](3, 1, 4, 2)
+mut lo := rxv.min_[int](mut obs, fn (a int, b int) bool { return a < b })
+// emits: 1
+```
+
+```v ignore
+mut obs := rxv.just[int](3, 1, 4, 2)
+mut hi := rxv.max_[int](mut obs, fn (a int, b int) bool { return a < b })
+// emits: 4
+```
+
 ---
 
 ## Combination Operators
@@ -484,6 +558,40 @@ mut result := rxv.retry_when_[int, int](fn () &rxv.ObservableImpl[int] {
 })
 ```
 
+### `catch_error_[T]`
+
+Replaces a source error with the observable returned by `handler`.
+
+```v ignore
+mut source := rxv.throw[int](error('boom'))
+mut recovered := rxv.catch_error_[int](mut source, fn (_err IError) &rxv.ObservableImpl[int] {
+	return rxv.just[int](0)
+})
+// emits: 0
+```
+
+### `on_error_resume_next[T]`
+
+Continues emitting from `fallback` if the source emits an error.
+
+```v ignore
+mut source := rxv.throw[int](error('boom'))
+mut fallback := rxv.just[int](7, 8)
+mut recovered := rxv.on_error_resume_next[int](mut source, mut fallback)
+// emits: 7, 8
+```
+
+### `finally_[T]`
+
+Invokes `callback` once when the source completes or errors.
+
+```v ignore
+mut source := rxv.just[int](1, 2)
+mut wrapped := rxv.finally_[int](mut source, fn () {
+	println('stream finished')
+})
+```
+
 ---
 
 ## Subjects
@@ -597,6 +705,53 @@ forwarded immediately.
 
 ```v ignore
 mut obs := rxv.just[int](1, 2, 3).delay(50)
+```
+
+### `.start_with`
+
+Prepends values before the source observable's emissions.
+
+```v ignore
+mut obs := rxv.just[int](3, 4).start_with(1, 2)
+// emits: 1, 2, 3, 4
+```
+
+### `.tap`
+
+Runs a side-effect callback for each value while forwarding items unchanged.
+
+```v ignore
+mut obs := rxv.just[int](1, 2, 3).tap(fn (v int) {
+	println('saw ${v}')
+})
+```
+
+### `.ignore_elements`
+
+Discards all values and forwards only completion or errors.
+
+```v ignore
+mut obs := rxv.just[int](1, 2, 3).ignore_elements()
+// emits nothing, then completes
+```
+
+### `.default_if_empty`
+
+Emits a default value if the source completes without emitting any value.
+
+```v ignore
+mut obs := rxv.empty[int]().default_if_empty(42)
+// emits: 42
+```
+
+### `.time_interval` and `.timestamp`
+
+`time_interval` annotates each value with elapsed time since the previous value.
+`timestamp` annotates each value with the wall-clock observation time.
+
+```v ignore
+mut timed := rxv.just[int](1, 2).time_interval()
+mut stamped := rxv.just[int](1, 2).timestamp()
 ```
 
 ### `.timeout`
