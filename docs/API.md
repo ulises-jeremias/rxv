@@ -163,9 +163,25 @@ Functions that create new Observables.
 | Function | Description |
 |----------|-------------|
 | `merge[T](mut o1, mut o2)` | Interleave emissions from two observables |
+| `merge_many[T](observables []&ObservableImpl[T])` | Interleave emissions from N observables |
+| `merge_all[T](mut o)` | Flatten an observable of observables concurrently |
+| `merge_map_[T, U](mut o, mapper)` | Map to inner observables and merge concurrently |
+| `zip_[T, U](mut o1, mut o2)` | Pair items at the same index as `Pair[T, U]` |
+| `combine_latest_[T, U](mut o1, mut o2)` | Emit latest pair when either emits |
+| `fork_join_[T](observables []&ObservableImpl[T])` | Emit final value of each once all complete |
+| `amb[T](observables ...&ObservableImpl[T])` | Emit solely from the first observable to emit |
 | `.pairwise()` | Emit adjacent values as `Pair[T, T]` |
 | `with_latest_from_[T, U](mut o, mut other)` | Pair with the latest observed update |
 | `concat[T](observables []&ObservableImpl[T])` | Emit all items from each observable sequentially |
+
+---
+
+## Error-Handling Operators
+
+| Function | Description |
+|----------|-------------|
+| `retry_[T](factory, max_retries int)` | Resubscribe on error up to `max_retries` times |
+| `retry_when_[T, U](factory, notifier)` | Resubscribe when notifier emits for a source error |
 
 ---
 
@@ -173,6 +189,7 @@ Functions that create new Observables.
 
 | Method / Function | Description |
 |-------------------|-------------|
+| `.delay(ms int)` | Shift each emitted value forward by `ms` milliseconds |
 | `.timeout(ms int)` | Emit error if no item received within `ms` milliseconds |
 | `timer(delay_ms int)` | Emit `0` once after delay, then complete |
 | `interval(period_ms int)` | Emit sequential integers forever at given period |
