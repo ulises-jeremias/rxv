@@ -185,6 +185,32 @@ Functions that create new Observables.
 
 ---
 
+## Subjects
+
+| Type / Constructor | Description |
+|--------------------|-------------|
+| `new_publish_subject[T](opts...)` | Multicasts only items emitted after subscription |
+| `new_behavior_subject[T](initial, opts...)` | Emits initial or latest value to new subscribers |
+| `new_replay_subject[T](buffer_size, opts...)` | Replays last N (or all) items to new subscribers |
+| `new_async_subject[T](opts...)` | Emits only the last value upon completion |
+
+---
+
+## Higher-Order, Buffering & Backpressure
+
+| Method / Function | Description |
+|-------------------|-------------|
+| `switch_latest[T](mut o)` | Emit only from the latest inner observable |
+| `group_by_[T, K](mut o, key_fn)` | Partition source items into keyed inner observables |
+| `.window(count int)` | Split stream into inner observables of up to `count` |
+| `.buffer(count int)` | Collect items into slices of size `count` |
+| `.buffer_with_time(period_ms int)` | Collect items emitted in each `period_ms` window |
+| `.on_backpressure_block(buffer_size int)` | Block upstream sends when downstream buffer is full |
+| `.on_backpressure_drop(buffer_size int)` | Drop incoming values when downstream buffer is full |
+| `.on_backpressure_buffer(max_size int)` | Queue up to `max_size` items (0 = unbounded) |
+
+---
+
 ## Utility Operators
 
 | Method / Function | Description |

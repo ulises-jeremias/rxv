@@ -201,6 +201,23 @@ fn main() {
 | `with_latest_from_[T, U](mut o, mut other)` | Pair with the latest observed update |
 | `concat[T](observables)` | Emit all items from each observable in sequence |
 
+### Subjects, Buffering & Backpressure
+
+| Operator / Type | Description |
+|-----------------|-------------|
+| `new_publish_subject[T]()` | Multicast only future items |
+| `new_behavior_subject[T](init)` | Emit initial/latest value to new subscribers |
+| `new_replay_subject[T](n)` | Replay last N (or all) items to new subscribers |
+| `new_async_subject[T]()` | Emit only the last value on completion |
+| `switch_latest[T](mut o)` | Emit only from the latest inner observable |
+| `group_by_[T, K](mut o, fn)` | Partition items into keyed inner observables |
+| `.window(count)` | Split stream into inner observables of size N |
+| `.buffer(count)` | Collect items into slices of size N |
+| `.buffer_with_time(ms)` | Collect items emitted in each `ms` window |
+| `.on_backpressure_block(n)` | Pace upstream with blocking bounded sends |
+| `.on_backpressure_drop(n)` | Drop incoming values when buffer is full |
+| `.on_backpressure_buffer(n)` | Buffer up to N items (0 = unbounded) |
+
 ### Error Handling & Timing
 
 | Operator | Description |

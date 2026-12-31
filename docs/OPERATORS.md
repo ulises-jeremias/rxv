@@ -486,6 +486,108 @@ mut result := rxv.retry_when_[int, int](fn () &rxv.ObservableImpl[int] {
 
 ---
 
+## Subjects
+
+### `PublishSubject[T]`, `BehaviorSubject[T]`, `ReplaySubject[T]`, `AsyncSubject[T]`
+
+Subjects act as both emitters (`on_next`, `on_error`, `on_complete`) and
+observable sources (`observe`, `as_observable`).
+
+```v ignore
+mut subj := rxv.new_replay_subject[int](2)
+subj.on_next(1)
+subj.on_next(2)
+subj.on_next(3)
+subj.on_complete()
+ch := subj.observe()
+// replays: 2, 3
+```
+
+```v ignore
+mut state := rxv.new_behavior_subject[string]('idle')
+state.on_next('running')
+// new subscribers immediately receive 'running'
+```
+
+---
+
+## Higher-Order, Windowing & Buffering Operators
+
+### `switch_latest[T]`
+
+Subscribes to the most recently emitted inner observable and discards items from
+previous inner observables.
+
+```v ignore
+mut switched := rxv.switch_latest[int](mut outer)
+```
+
+### `group_by_[T, K]`
+
+Partitions source items into `GroupedObservable[T, K]` streams keyed by
+`key_fn`.
+
+```v ignore
+mut source := rxv.just[int](1, 2, 3, 4)
+mut grouped := rxv.group_by_[int, string](mut source, fn (v int) string {
+	return if v % 2 == 0 { 'even' } else { 'odd' }
+})
+```
+
+### `.window(count)`
+
+Splits the source stream into consecutive inner observables containing up to
+`count` items each.
+
+```v ignore
+mut windows := rxv.just[int](1, 2, 3, 4, 5).window(2)
+// inner windows emit: [1, 2], [3, 4], [5]
+```
+
+### `.buffer(count)` and `.buffer_with_time(period_ms)`
+
+`buffer` collects items into slices of size `count`. `buffer_with_time` flushes
+items collected in each `period_ms` window. Both flush non-empty remainders on
+completion.
+
+```v ignore
+mut batches := rxv.just[int](1, 2, 3, 4, 5).buffer(2)
+// emits: [1, 2], [3, 4], [5]
+```
+
+---
+
+## Backpressure Operators
+
+### `.on_backpressure_block(buffer_size)`
+
+Uses blocking sends bounded by `buffer_size` to pace upstream producers. Pass a
+context with `rxv.with_context(ctx)` to support cancellation.
+
+```v ignore
+mut paced := rxv.just[int](1, 2, 3).on_backpressure_block(1)
+```
+
+### `.on_backpressure_drop(buffer_size)`
+
+Drops incoming values when the downstream buffer is full; errors are always
+forwarded.
+
+```v ignore
+mut dropped := rxv.just[int](1, 2, 3).on_backpressure_drop(2)
+```
+
+### `.on_backpressure_buffer(max_size)`
+
+Queues items internally up to `max_size` (`0` for unbounded) while draining
+downstream. Emits a buffer overflow error when `max_size > 0` and full.
+
+```v ignore
+mut buffered := rxv.just[int](1, 2, 3).on_backpressure_buffer(0)
+```
+
+---
+
 ## Utility Operators
 
 ### `.delay`
