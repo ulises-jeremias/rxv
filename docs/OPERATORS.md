@@ -385,9 +385,117 @@ mut all := rxv.concat[int]([obs1, obs2])
 // emits: 1, 2, 3, 4 (strictly in order)
 ```
 
+### `merge_many[T]`
+
+Interleaves emissions from any number of observables.
+
+```v ignore
+o1 := rxv.just[int](1, 2)
+o2 := rxv.just[int](3, 4)
+o3 := rxv.just[int](5, 6)
+mut merged := rxv.merge_many[int]([o1, o2, o3])
+// emits: 1..6 (order may vary)
+```
+
+### `merge_all[T]` and `merge_map_[T, U]`
+
+`merge_all` flattens an observable of observables concurrently. `merge_map_` maps
+each source value to an inner observable and merges them concurrently.
+
+```v ignore
+mut source := rxv.just[int](1, 2)
+mut mapped := rxv.merge_map_[int, int](mut source, fn (v int) &rxv.ObservableImpl[int] {
+	return rxv.just[int](v, v * 10)
+})
+// emits: 1, 10, 2, 20 (order may vary)
+```
+
+### `zip_[T, U]`
+
+Pairs items from two observables at the same index as `Pair[T, U]`. Completes
+when either observable completes.
+
+```v ignore
+mut left := rxv.just[int](1, 2, 3)
+mut right := rxv.just[string]('a', 'b')
+mut zipped := rxv.zip_[int, string](mut left, mut right)
+// emits: (1, 'a'), (2, 'b')
+```
+
+### `combine_latest_[T, U]`
+
+Emits the latest `Pair[T, U]` whenever either observable emits once both have
+produced at least one value. When one completes, its last value is retained.
+
+```v ignore
+mut left := rxv.just[int](1, 2)
+mut right := rxv.just[string]('a', 'b')
+mut combined := rxv.combine_latest_[int, string](mut left, mut right)
+```
+
+### `fork_join_[T]`
+
+Waits for all observables to complete and emits a slice of their final values in
+input order. Completes empty if any observable emits no values.
+
+```v ignore
+o1 := rxv.just[int](1, 2)
+o2 := rxv.just[int](10, 20)
+mut joined := rxv.fork_join_[int]([o1, o2])
+// emits: [2, 20]
+```
+
+### `amb[T]`
+
+Subscribes to all observables and emits solely from the first one to emit a
+value or error.
+
+```v ignore
+o1 := rxv.just[int](1, 2)
+o2 := rxv.just[int](10, 20)
+mut winner := rxv.amb[int](o1, o2)
+```
+
+---
+
+## Error-Handling Operators
+
+### `retry_[T]`
+
+Resubscribes to the observable produced by `factory` on error, up to
+`max_retries` times.
+
+```v ignore
+mut result := rxv.retry_[int](fn () &rxv.ObservableImpl[int] {
+	return rxv.just[int](42)
+}, 2)
+```
+
+### `retry_when_[T, U]`
+
+Calls `notifier(err)` on each source error. Resubscribes when the notifier
+emits a value, completes cleanly if it completes empty, or propagates its error.
+
+```v ignore
+mut result := rxv.retry_when_[int, int](fn () &rxv.ObservableImpl[int] {
+	return rxv.just[int](42)
+}, fn (_err IError) &rxv.ObservableImpl[int] {
+	return rxv.timer(100)
+})
+```
+
 ---
 
 ## Utility Operators
+
+### `.delay`
+
+Shifts each emitted value forward in time by `delay_ms` milliseconds. Errors are
+forwarded immediately.
+
+```v ignore
+mut obs := rxv.just[int](1, 2, 3).delay(50)
+```
 
 ### `.timeout`
 

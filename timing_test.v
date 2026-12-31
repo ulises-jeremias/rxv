@@ -115,3 +115,39 @@ fn collect_timing_values(mut source &ObservableImpl[int]) []int {
 		}
 	}
 }
+
+fn test_delay_shifts_emissions_and_preserves_order() {
+	start := time.sys_mono_now()
+	mut source := just[int](1, 2, 3)
+	mut result := source.delay(40)
+	values := collect_timing_values(mut result)
+	elapsed_ms := (time.sys_mono_now() - start) / u64(time.millisecond)
+	assert values == [1, 2, 3]
+	assert elapsed_ms >= 30
+	assert elapsed_ms < 2000
+}
+
+fn test_delay_zero_and_empty_stream() {
+	mut source := just[int](4, 5)
+	mut delayed := source.delay(0)
+	assert collect_timing_values(mut delayed) == [4, 5]
+
+	mut empty_src := empty[int]()
+	mut empty_delayed := empty_src.delay(20)
+	assert collect_timing_values(mut empty_delayed) == []
+}
+
+fn test_delay_forwards_error_immediately() {
+	mut source := throw[int](error('delay failed'))
+	mut delayed := source.delay(500)
+	ch := delayed.observe()
+	select {
+		item := <-ch {
+			assert item.is_error()
+			assert item.err.msg() == 'delay failed'
+		}
+		250 * time.millisecond {
+			assert false, 'expected immediate error forwarding'
+		}
+	}
+}

@@ -1555,6 +1555,75 @@ pub fn (mut o ObservableImpl[f64]) average_f64(opts ...RxOption) &ObservableImpl
 	}
 }
 
+// ---- delay ----------------------------------------------------------------
+
+struct DelayedItem[T] {
+	item    Item[T]
+	emit_at u64
+}
+
+fn obs_delay_run[T](src chan Item[T], delay_ns u64, next chan Item[T]) {
+	defer {
+		next.close()
+	}
+	mut queue := []DelayedItem[T]{}
+	mut src_done := false
+	for !src_done || queue.len > 0 {
+		mut progressed := false
+		if !src_done {
+			mut item := Item[T]{
+				has_value: false
+				err:       none
+			}
+			status := src.try_pop(mut item)
+			if status == .success {
+				progressed = true
+				if item.is_error() {
+					next <- item
+					return
+				}
+				if item.has_value {
+					if delay_ns == 0 {
+						next <- item
+					} else {
+						queue << DelayedItem[T]{
+							item:    item
+							emit_at: time.sys_mono_now() + delay_ns
+						}
+					}
+				}
+			} else if status == .closed {
+				src_done = true
+				progressed = true
+			}
+		}
+		if queue.len > 0 {
+			now := time.sys_mono_now()
+			for queue.len > 0 && now >= queue[0].emit_at {
+				next <- queue[0].item
+				queue.delete(0)
+				progressed = true
+			}
+		}
+		if !progressed && (!src_done || queue.len > 0) {
+			time.sleep(poll_sleep)
+		}
+	}
+}
+
+// delay shifts each emitted value forward in time by delay_ms milliseconds.
+// Errors are forwarded immediately without waiting for pending delayed values.
+pub fn (mut o ObservableImpl[T]) delay(delay_ms int, opts ...RxOption) &ObservableImpl[T] {
+	mut option := parse_options(...opts)
+	next := option.build_channel_t[T]()
+	delay_ns := if delay_ms > 0 { u64(delay_ms) * u64(time.millisecond) } else { u64(0) }
+	spawn obs_delay_run[T](o.ch, delay_ns, next)
+	return &ObservableImpl[T]{
+		ch:     next
+		parent: o.parent
+	}
+}
+
 // ---- sum_f64 -------------------------------------------------------------
 
 fn obs_sum_f64_run(src chan Item[f64], next chan Item[f64]) {

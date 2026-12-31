@@ -190,9 +190,24 @@ fn main() {
 | Operator | Description |
 |----------|-------------|
 | `merge[T](mut o1, mut o2)` | Interleave emissions from two observables |
+| `merge_many[T](observables)` | Interleave emissions from N observables |
+| `merge_all[T](mut o)` | Flatten observable of observables concurrently |
+| `merge_map_[T, U](mut o, fn)` | Map to inner observables, merge concurrently |
+| `zip_[T, U](mut o1, mut o2)` | Pair items at the same index |
+| `combine_latest_[T, U](mut o1, mut o2)` | Emit latest pair when either emits |
+| `fork_join_[T](observables)` | Emit final value of each once all complete |
+| `amb[T](observables...)` | Emit solely from the first observable to emit |
 | `.pairwise()` | Emit consecutive pairs of values |
 | `with_latest_from_[T, U](mut o, mut other)` | Pair with the latest observed update |
 | `concat[T](observables)` | Emit all items from each observable in sequence |
+
+### Error Handling & Timing
+
+| Operator | Description |
+|----------|-------------|
+| `retry_[T](factory, max_retries)` | Resubscribe on error up to N times |
+| `retry_when_[T, U](factory, notifier)` | Resubscribe when notifier emits |
+| `.delay(ms)` | Shift emitted values forward by `ms` milliseconds |
 
 ### Mathematical *(f64 only)*
 
