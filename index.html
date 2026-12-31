@@ -407,6 +407,65 @@
 </tr>
 </tbody>
 </table>
+<h3 id="subjects-buffering-backpressure">Subjects, Buffering &amp; Backpressure</h3>
+<table>
+<thead>
+<tr>
+<th>Operator / Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new_publish_subject[T]()</code></td>
+<td>Multicast only future items</td>
+</tr>
+<tr>
+<td><code>new_behavior_subject[T](init)</code></td>
+<td>Emit initial/latest value to new subscribers</td>
+</tr>
+<tr>
+<td><code>new_replay_subject[T](n)</code></td>
+<td>Replay last N (or all) items to new subscribers</td>
+</tr>
+<tr>
+<td><code>new_async_subject[T]()</code></td>
+<td>Emit only the last value on completion</td>
+</tr>
+<tr>
+<td><code>switch_latest[T](mut o)</code></td>
+<td>Emit only from the latest inner observable</td>
+</tr>
+<tr>
+<td><code>group_by_[T, K](mut o, fn)</code></td>
+<td>Partition items into keyed inner observables</td>
+</tr>
+<tr>
+<td><code>.window(count)</code></td>
+<td>Split stream into inner observables of size N</td>
+</tr>
+<tr>
+<td><code>.buffer(count)</code></td>
+<td>Collect items into slices of size N</td>
+</tr>
+<tr>
+<td><code>.buffer_with_time(ms)</code></td>
+<td>Collect items emitted in each <code>ms</code> window</td>
+</tr>
+<tr>
+<td><code>.on_backpressure_block(n)</code></td>
+<td>Pace upstream with blocking bounded sends</td>
+</tr>
+<tr>
+<td><code>.on_backpressure_drop(n)</code></td>
+<td>Drop incoming values when buffer is full</td>
+</tr>
+<tr>
+<td><code>.on_backpressure_buffer(n)</code></td>
+<td>Buffer up to N items (0 = unbounded)</td>
+</tr>
+</tbody>
+</table>
 <h3 id="error-handling-timing">Error Handling &amp; Timing</h3>
 <table>
 <thead>
@@ -560,7 +619,7 @@ exhaust system resources. Use <code>./bin/test</code> which runs them sequential
 </section>
 
 
-						<div class="footer">Powered by vdoc. Generated on: 31 Dec 2026 17:37:59</div>
+						<div class="footer">Powered by vdoc. Generated on: 31 Dec 2026 17:44:03</div>
 					</div>
 					
 				</div>
