@@ -1567,8 +1567,9 @@ fn obs_delay_run[T](src chan Item[T], delay_ns u64, next chan Item[T]) {
 		next.close()
 	}
 	mut queue := []DelayedItem[T]{}
+	mut head := 0
 	mut src_done := false
-	for !src_done || queue.len > 0 {
+	for !src_done || head < queue.len {
 		mut progressed := false
 		if !src_done {
 			mut item := Item[T]{
@@ -1597,15 +1598,22 @@ fn obs_delay_run[T](src chan Item[T], delay_ns u64, next chan Item[T]) {
 				progressed = true
 			}
 		}
-		if queue.len > 0 {
+		if head < queue.len {
 			now := time.sys_mono_now()
-			for queue.len > 0 && now >= queue[0].emit_at {
-				next <- queue[0].item
-				queue.delete(0)
+			for head < queue.len && now >= queue[head].emit_at {
+				next <- queue[head].item
+				head++
 				progressed = true
 			}
+			if head == queue.len {
+				queue.clear()
+				head = 0
+			} else if head >= 64 && head * 2 >= queue.len {
+				queue = queue[head..].clone()
+				head = 0
+			}
 		}
-		if !progressed && (!src_done || queue.len > 0) {
+		if !progressed && (!src_done || head < queue.len) {
 			time.sleep(poll_sleep)
 		}
 	}

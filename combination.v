@@ -346,6 +346,12 @@ fn obs_combine_latest_run[T, U](src1 chan Item[T], src2 chan Item[U], next chan 
 				if item.has_value {
 					latest1 = item
 					updated = true
+					if latest2.has_value {
+						next <- of[Pair[T, U]](Pair[T, U]{
+							first:  latest1.value
+							second: latest2.value
+						})
+					}
 				}
 			} else if status == .closed {
 				done1 = true
@@ -364,17 +370,18 @@ fn obs_combine_latest_run[T, U](src1 chan Item[T], src2 chan Item[U], next chan 
 				if item.has_value {
 					latest2 = item
 					updated = true
+					if latest1.has_value {
+						next <- of[Pair[T, U]](Pair[T, U]{
+							first:  latest1.value
+							second: latest2.value
+						})
+					}
 				}
 			} else if status == .closed {
 				done2 = true
 			}
 		}
-		if updated && latest1.has_value && latest2.has_value {
-			next <- of[Pair[T, U]](Pair[T, U]{
-				first:  latest1.value
-				second: latest2.value
-			})
-		} else if !done1 || !done2 {
+		if !updated && (!done1 || !done2) {
 			time.sleep(poll_sleep)
 		}
 	}
